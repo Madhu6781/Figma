@@ -1,5 +1,4 @@
 # Ex09 Event Registration Web Application
-# Date:
 # AIM:
 To design, develop and deploy a web application for event registration.
 
@@ -30,455 +29,172 @@ Figma
 
 # CODE:
 ```
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechSpark 2026</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechSpark 2026 Neon App Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  :root{
+    --bg:#0b0620; --card:#17103a; --line:rgba(150,110,255,.28);
+    --pink:#e040fb; --violet:#7c3aed; --text:#fff; --muted:#b9b0d9;
+    --grad:linear-gradient(90deg,#7c3aed,#e040fb);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:#f5f5f5;color:var(--text);padding:24px}
+  h6.title{color:#999;font-weight:500;font-size:14px;margin-bottom:12px}
+  .board{display:flex;gap:16px;flex-wrap:wrap;padding:16px;background:#b9a8ff;border-radius:4px;justify-content:center}
+  .phone{width:280px;height:440px;background:radial-gradient(120% 80% at 50% 0%,#2a1366 0%,var(--bg) 60%);
+    border-radius:18px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:14px;border:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px;margin-bottom:10px}
+  .bar span:first-child,.bar span:last-child{width:24px;font-size:16px}
+  .bar span:last-child{text-align:right}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--grad);color:#fff;border:0;
+    border-radius:999px;font:700 12px Inter;padding:11px 18px;cursor:pointer;box-shadow:0 0 18px rgba(224,64,251,.45)}
+  .btn.full{width:100%}
+  .btn.sm{padding:8px 16px;width:max-content}
 
-body {
-    font-family: Arial, sans-serif;
-    background: rgb(237, 239, 250);
-    color: rgb(29, 31, 65);
-    padding: 25px;
-}
+  /* bottom nav */
+  .nav{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-around;
+    background:rgba(25,15,60,.92);border:1px solid var(--line);border-radius:16px;padding:8px 4px;font-size:9px;color:var(--muted)}
+  .nav div{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .nav i{font-style:normal;font-size:15px}
+  .nav .on{color:var(--pink)}
 
-.main-title {
-    text-align: center;
-    margin-bottom: 30px;
-}
+  /* screen 1: home */
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;line-height:1}
+  .logo b{font-size:17px;display:block}
+  .logo i{font-size:26px;font-style:normal;color:var(--pink)}
+  .home-top{display:flex;justify-content:space-between;align-items:center}
+  .menu{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+  .hero{margin-top:34px}
+  .hero h1{font-size:25px;line-height:1.05;font-weight:800}
+  .hero h1 em{display:block;font-style:italic;color:var(--pink);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{font-size:11px;margin:8px 0 12px}
+  .crowd{position:absolute;left:0;right:0;top:215px;height:80px;
+    background:radial-gradient(60% 100% at 50% 100%,rgba(224,64,251,.55),transparent),
+    repeating-linear-gradient(90deg,#0b0620 0 6px,transparent 6px 14px);opacity:.8}
+  .sec{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;margin-bottom:8px}
+  .sec b{font-size:13px}.sec small{font-size:9px;color:var(--pink)}
+  .mini{display:flex;gap:8px;margin-bottom:62px}
+  .mini div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;
+    text-align:center;font-size:9px;font-weight:600;line-height:1.3}
+  .mini i{display:block;font-style:normal;font-size:20px;color:var(--pink);margin-bottom:4px}
+  .mini small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
 
-.main-title h1 {
-    font-size: 32px;
-    color: rgb(66, 52, 150);
-}
+  /* screen 2: events */
+  .intro h2{font-size:19px;font-weight:800}
+  .intro p{font-size:10px;color:var(--muted);margin:3px 0 12px}
+  .ev{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:6px;margin-bottom:8px}
+  .thumb{width:58px;height:50px;border-radius:8px;display:grid;place-items:center;font-size:22px}
+  .ev b{font-size:11px;display:block}.ev small{display:block;font-size:8px;color:var(--muted);margin-top:2px}
+  .ev .d{font-size:9px;margin-top:5px}
+  .ev .go{margin-left:auto;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:10px}
+  .t1{background:linear-gradient(135deg,#7c3aed,#2563eb)}.t2{background:linear-gradient(135deg,#be185d,#6d28d9)}
+  .t3{background:linear-gradient(135deg,#2563eb,#a21caf)}.t4{background:linear-gradient(135deg,#f59e0b,#7c3aed)}
 
-.main-title p {
-    margin-top: 8px;
-    color: rgb(92, 96, 130);
-}
+  /* screen 3: event details */
+  .banner{height:105px;border-radius:12px;background:radial-gradient(circle at 60% 50%,#6d28d9,#1b0f4d 70%);
+    display:grid;place-items:center;font:800 40px/1 Inter;color:#b79cff;text-shadow:0 0 20px #a78bfa;margin-bottom:10px}
+  .detail h2{font-size:18px;font-weight:800}
+  .detail p.s{font-size:10px;color:var(--muted);margin:3px 0 8px}
+  .chips{display:flex;gap:6px;margin-bottom:10px}
+  .chips span{font-size:9px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+  .detail h3{font-size:11px;margin-bottom:4px}
+  .detail .about{font-size:9.5px;color:#d8d2ee;line-height:1.4;margin-bottom:8px}
+  .rule{font-size:9px;margin:4px 0;color:#d8d2ee}.rule:before{content:"✔ ";color:#22c55e;font-weight:800}
+  .detail .btn{position:absolute;left:14px;right:14px;bottom:14px}
 
-.container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    max-width: 1250px;
-    margin: auto;
-}
-
-.mobile {
-    width: 100%;
-    height: 650px;
-    min-height: 650px;
-    max-height: 650px;
-    background: white;
-    border: 5px solid rgb(40, 39, 70);
-    border-radius: 25px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 5px 18px rgb(190, 190, 215);
-}
-
-.top {
-    text-align: center;
-    padding: 20px 8px;
-    background: rgb(66, 52, 150);
-    color: white;
-}
-
-.top h2 {
-    font-size: 20px;
-}
-
-.top p {
-    font-size: 9px;
-    margin-top: 7px;
-    color: white;
-}
-
-.decoration {
-    text-align: center;
-    font-size: 36px;
-    margin: 18px 0;
-}
-
-.content {
-    padding: 13px;
-    text-align: center;
-}
-
-.content h2 {
-    color: rgb(66, 52, 150);
-    font-size: 21px;
-    margin-bottom: 10px;
-}
-
-.content h3 {
-    font-size: 14px;
-    margin: 12px 0;
-}
-
-.content p {
-    font-size: 11px;
-    line-height: 1.5;
-    margin-bottom: 10px;
-    color: rgb(90, 91, 115);
-}
-
-label {
-    display: block;
-    text-align: left;
-    font-size: 10px;
-    font-weight: bold;
-    margin-top: 8px;
-}
-
-input, select {
-    width: 100%;
-    padding: 8px;
-    margin-top: 4px;
-    border: 1px solid rgb(202, 199, 230);
-    background: rgb(247, 247, 255);
-    border-radius: 6px;
-    font-size: 10px;
-}
-
-button {
-    width: 100%;
-    padding: 10px;
-    margin-top: 10px;
-    background: rgb(66, 52, 150);
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: rgb(95, 75, 190);
-}
-
-.light-btn {
-    background: white;
-    color: rgb(66, 52, 150);
-    border: 1px solid rgb(66, 52, 150);
-}
-
-.details {
-    background: rgb(239, 237, 255);
-    padding: 10px;
-    text-align: left;
-    margin: 12px 0;
-    border-radius: 8px;
-}
-
-.details p {
-    margin: 5px 0;
-}
-
-.category {
-    background: rgb(239, 237, 255);
-    text-align: left;
-    padding: 9px;
-    margin: 6px 0;
-    border-radius: 6px;
-    font-size: 11px;
-}
-
-.footer {
-    position: absolute;
-    bottom: 10px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    color: rgb(100, 95, 140);
-    font-size: 10px;
-}
-
-.success {
-    background: rgb(218, 247, 237);
-    padding: 20px 8px;
-    margin: 20px 0;
-    border-radius: 10px;
-}
-
-.success h2 {
-    color: rgb(31, 125, 91);
-}
-
-@media(max-width: 1100px) {
-    .container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 650px) {
-    body {
-        padding: 12px;
-    }
-
-    .container {
-        grid-template-columns: 1fr;
-    }
-
-    .main-title h1 {
-        font-size: 25px;
-    }
-
-    .mobile {
-        max-width: 320px;
-        margin: auto;
-    }
-}
+  /* screen 4: registration */
+  .reg{background:rgba(255,255,255,.03);border-radius:14px;padding:10px;flex:1;text-align:center}
+  .badge{width:44px;height:44px;border-radius:50%;background:var(--violet);margin:0 auto 6px;display:grid;place-items:center;font-size:20px;box-shadow:0 0 18px rgba(124,58,237,.8)}
+  .reg h2{font-size:15px;font-weight:800}.reg p{font-size:9px;color:var(--muted);margin:2px 0 10px}
+  .field{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+    border-radius:6px;padding:7px 10px;margin-bottom:6px;font-size:9.5px;color:#d8d2ee;text-align:left;width:100%}
+  .field span.ic{width:14px;text-align:center}.field span.ch{margin-left:auto;font-size:8px}
+  .agree{display:flex;align-items:center;gap:6px;font-size:8.5px;margin:6px 0 10px;text-align:left}
+  .agree i{width:13px;height:13px;border-radius:3px;background:var(--pink);display:grid;place-items:center;font-size:9px;font-style:normal}
+  .agree a{color:var(--pink)}
 </style>
 </head>
-
 <body>
+<h6 class="title">TechSpark 2026 Neon App Showcase</h6>
+<div class="board">
 
-<div class="main-title">
-    <h1>TECHSPARK 2026</h1>
-    <p>Explore Technology, Create the Future!</p>
-</div>
-
-<div class="container">
-
-<!-- PAGE 1 LOGIN -->
-
-<section class="mobile" id="login">
-
-    <div class="top">
-        <h2>TECHSPARK 2026</h2>
-        <p>INNOVATION STARTS HERE</p>
+  <!-- 1. HOME -->
+  <section class="phone">
+    <div class="home-top">
+      <div class="logo"><i>⚡</i><div>TECHSPARK<b>2026</b></div></div>
+      <div class="menu">☰</div>
     </div>
-
-    <div class="decoration">💻 ⚡ 🚀</div>
-
-    <div class="content">
-        <h2>LOGIN</h2>
-        <p>Welcome to TechSpark 2026. Login to explore the event.</p>
-
-        <form id="loginForm">
-            <label>EMAIL ID</label>
-            <input type="email" placeholder="Enter your email" required>
-
-            <label>PASSWORD</label>
-            <input type="password" placeholder="Enter password" required>
-
-            <button type="submit">LOGIN</button>
-        </form>
-
-        <p style="margin-top:18px">New to TechSpark?</p>
-
-        <button class="light-btn"
-            onclick="goTo('registration')">
-            REGISTER NOW
-        </button>
+    <div class="hero">
+      <h1>Ignite Ideas.<em>Unleash Talent.</em></h1>
+      <p>One Campus. Endless Possibilities.</p>
+      <button class="btn sm">Explore Events →</button>
     </div>
-
-    <div class="footer">TECHSPARK 2026</div>
-
-</section>
-
-
-<!-- PAGE 2 WELCOME -->
-
-<section class="mobile" id="welcome">
-
-    <div class="top">
-        <h2>TECHSPARK 2026</h2>
-        <p>INNOVATION STARTS HERE</p>
+    <div class="crowd"></div>
+    <div class="sec"><b>Upcoming Events</b><small>See All →</small></div>
+    <div class="mini">
+      <div><i>&lt;/&gt;</i>Code Sprint<small>Dec 15</small></div>
+      <div><i>🎤</i>Battle of Bands<small>Dec 16</small></div>
+      <div><i>🎮</i>Gaming Arena<small>Dec 17</small></div>
     </div>
+    <nav class="nav"><div class="on"><i>⌂</i>Home</div><div><i>▦</i>Events</div><div><i>🎟</i>Tickets</div><div><i>👤</i>Profile</div></nav>
+  </section>
 
-    <div class="content">
+  <!-- 2. EVENTS -->
+  <section class="phone">
+    <div class="bar"><span>←</span><span>Events</span><span>⌕</span></div>
+    <div class="intro"><h2>Our Events</h2><p>Choose your favourite event<br>and be a part of the fest!</p></div>
+    <div class="ev"><div class="thumb t1">&lt;/&gt;</div><div><b>Code Sprint</b><small>Code. Compete. Conquer.</small><div class="d">Dec 15, 2026</div></div><span class="go">→</span></div>
+    <div class="ev"><div class="thumb t2">🎤</div><div><b>Battle of Bands</b><small>Feel the Music!</small><div class="d">Dec 16, 2026</div></div><span class="go">→</span></div>
+    <div class="ev"><div class="thumb t3">🎮</div><div><b>Gaming Arena</b><small>Play. Win. Repeat.</small><div class="d">Dec 17, 2026</div></div><span class="go">→</span></div>
+    <div class="ev"><div class="thumb t4">💡</div><div><b>Tech Quiz</b><small>Think. Answer. Win.</small><div class="d">Dec 18, 2026</div></div><span class="go">→</span></div>
+    <nav class="nav"><div><i>⌂</i>Home</div><div class="on"><i>▦</i>Events</div><div><i>🎟</i>Tickets</div><div><i>👤</i>Profile</div></nav>
+  </section>
 
-        <p>WELCOME TO THE FUTURE</p>
+  <!-- 3. EVENT DETAILS -->
+  <section class="phone detail">
+    <div class="bar"><span>←</span><span>Event Details</span><span>⤴</span></div>
+    <div class="banner">&lt;/&gt;</div>
+    <h2>Code Sprint</h2>
+    <p class="s">Code. Compete. Conquer.</p>
+    <div class="chips"><span>📅 Dec 15, 2026</span><span>📍 Main Auditorium</span></div>
+    <h3>About the Event</h3>
+    <p class="about">A thrilling coding competition where innovation meets speed. Solve problems, build solutions and showcase your skills!</p>
+    <h3>Rules:</h3>
+    <div class="rule">Max 3 members per team</div>
+    <div class="rule">Time limit: 2 hours</div>
+    <button class="btn full">Register Now →</button>
+  </section>
 
-        <h2>TECHNOLOGY FEST</h2>
-
-        <div class="decoration">🤖 💡 💻</div>
-
-        <h3>BE PART OF THE INNOVATION</h3>
-
-        <div class="details">
-            <p><b>DATE:</b> 20 December 2026</p>
-            <p><b>TIME:</b> 9:00 AM - 4:00 PM</p>
-            <p><b>VENUE:</b> Saveetha Engineering College</p>
-        </div>
-
-        <h3>EVENT CATEGORIES</h3>
-
-        <div class="category">01. Coding Challenge</div>
-        <div class="category">02. Robotics</div>
-        <div class="category">03. Web Designing</div>
-        <div class="category">04. Paper Presentation</div>
-
-        <p>Learn, Connect and Innovate!</p>
-
-        <button onclick="goTo('registration')">
-            REGISTER NOW
-        </button>
-
+  <!-- 4. REGISTRATION -->
+  <section class="phone">
+    <div class="bar"><span>←</span><span>Registration</span><span></span></div>
+    <div class="reg">
+      <div class="badge">📋</div>
+      <h2>Event Registration</h2><p>Fill in your details to register</p>
+      <div class="field"><span class="ic">👤</span>Full Name</div>
+      <div class="field"><span class="ic">✉</span>Email Address</div>
+      <div class="field"><span class="ic">🏛</span>Department<span class="ch">⌄</span></div>
+      <div class="field"><span class="ic">📞</span>Phone Number</div>
+      <div class="field"><span class="ic">📅</span>Year<span class="ch">⌄</span></div>
+      <div class="field"><span class="ic">★</span>Select Event<span class="ch">⌄</span></div>
+      <div class="agree"><i>✓</i>I agree to the <a href="#">terms &amp; conditions</a></div>
+      <button class="btn full">Continue →</button>
     </div>
-
-    <div class="footer">TECHSPARK 2026</div>
-
-</section>
-
-
-<!-- PAGE 3 REGISTRATION -->
-
-<section class="mobile" id="registration">
-
-    <div class="top">
-        <h2>TECHSPARK 2026</h2>
-        <p>INNOVATION STARTS HERE</p>
-    </div>
-
-    <div class="content">
-
-        <h2>REGISTRATION</h2>
-
-        <p>Enter your details to participate in the event.</p>
-
-        <form method="POST">
-            {% csrf_token %}
-
-            <label>FULL NAME</label>
-            <input type="text" name="name"
-                placeholder="Enter your name" required>
-
-            <label>REGISTER NUMBER</label>
-            <input type="text" name="register_number"
-                placeholder="Enter register number" required>
-
-            <label>DEPARTMENT</label>
-            <select name="department" required>
-                <option value="">Select Department</option>
-                <option>CSE</option>
-                <option>IT</option>
-                <option>ECE</option>
-                <option>EEE</option>
-                <option>Mechanical</option>
-                <option>Other</option>
-            </select>
-
-            <label>EMAIL</label>
-            <input type="email" name="email"
-                placeholder="Enter email" required>
-
-            <label>PHONE NUMBER</label>
-            <input type="tel" name="phone"
-                placeholder="Enter 10 digit number"
-                pattern="[0-9]{10}" required>
-
-            <label>EVENT CATEGORY</label>
-            <select name="category" required>
-                <option value="">Select Category</option>
-                <option>Coding Challenge</option>
-                <option>Robotics</option>
-                <option>Web Designing</option>
-                <option>Paper Presentation</option>
-            </select>
-
-            <label>WOULD YOU LIKE TO ATTEND?</label>
-            <select name="attending" required>
-                <option value="">Select Answer</option>
-                <option>Yes</option>
-                <option>No</option>
-            </select>
-
-            <button type="submit">SUBMIT</button>
-
-        </form>
-
-    </div>
-
-    <div class="footer">TECHSPARK 2026</div>
-
-</section>
-
-
-<!-- PAGE 4 THANK YOU -->
-
-<section class="mobile" id="thank">
-
-    <div class="top">
-        <h2>TECHSPARK 2026</h2>
-        <p>INNOVATION STARTS HERE</p>
-    </div>
-
-    <div class="decoration">🎉 💻 ✨</div>
-
-    <div class="content">
-
-        <h2>THANK YOU!</h2>
-
-        <div class="success">
-            <h2>REGISTRATION</h2>
-            <h3>SUCCESSFUL!</h3>
-        </div>
-
-        <h3>YOUR RESPONSE HAS BEEN RECORDED</h3>
-
-        <p>
-            Thank you for registering for TechSpark 2026.
-            We are excited to have you as a part of our
-            technology event.
-        </p>
-
-        <div class="decoration">🚀 💡 🤖</div>
-
-        <button onclick="goTo('welcome')">
-            BACK TO HOME
-        </button>
-
-    </div>
-
-    <div class="footer">SEE YOU AT TECHSPARK 2026!</div>
-
-</section>
+  </section>
 
 </div>
-
-<script>
-
-function goTo(id) {
-    document.getElementById(id).scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
-
-document.getElementById("loginForm").addEventListener(
-    "submit", function(e) {
-        e.preventDefault();
-        goTo("welcome");
-    }
-);
-
-const currentPage = "{{ page|default:'login' }}";
-
-if (currentPage === "thank") {
-    goTo("thank");
-}
-
-</script>
-
 </body>
 </html>
-
 ```
 # OUTPUT:
+<img width="1500" height="894" alt="we" src="https://github.com/user-attachments/assets/67bafc2b-bb6d-4675-a84d-8b71b094a330" />
 
-![alt text](WEB.EXP-9.png)
 
 # RESULT:
 The program to design, develop and deploy a web application for event registration is completed successfully.
